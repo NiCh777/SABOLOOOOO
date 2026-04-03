@@ -3,33 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>FUTBALI ONLINE - სტაბილური ვერსია</title>
+    <title>FUTBALI ONLINE - FIXED V8</title>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     <style>
-        body { margin: 0; background: #1a1a2e; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: 'Segoe UI', sans-serif; overflow: hidden; touch-action: none; color: white; }
+        body { margin: 0; background: #1a1a2e; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; overflow: hidden; touch-action: none; color: white; }
         #menu-container { position: absolute; inset: 0; background: #16213e; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; }
         .screen { display: none; flex-direction: column; align-items: center; text-align: center; }
         .screen.active { display: flex; }
-        
-        h1 { font-size: 38px; margin-bottom: 25px; color: #48abe0; text-transform: uppercase; letter-spacing: 2px; }
-        .menu-btn { padding: 18px; margin: 10px; font-size: 18px; cursor: pointer; border: none; border-radius: 12px; color: white; width: 280px; font-weight: bold; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
-        
+        h1 { font-size: 32px; color: #48abe0; margin-bottom: 20px; }
+        .menu-btn { padding: 18px; margin: 10px; font-size: 18px; cursor: pointer; border: none; border-radius: 12px; color: white; width: 280px; font-weight: bold; }
         #btn-p1 { background: #1f4068; border: 2px solid #48abe0; } 
         #btn-p2 { background: #b61919; border: 2px solid #ff4d4d; }
-        .menu-btn:disabled { background: #2d3436 !important; border-color: #636e72; opacity: 0.5; cursor: not-allowed; }
-        
-        input { padding: 15px; font-size: 18px; border-radius: 10px; border: 2px solid #48abe0; margin-bottom: 20px; width: 240px; text-align: center; background: #0f3460; color: white; outline: none; }
-        
-        canvas { background: #0f3460; border: 4px solid #48abe0; border-radius: 12px; display: none; max-width: 95vw; }
-        #score-board { font-size: 28px; margin-bottom: 15px; display: none; background: #16213e; padding: 10px 30px; border-radius: 40px; border: 2px solid #48abe0; }
-        #countdown { position: absolute; font-size: 140px; font-weight: 900; color: #e94560; display: none; z-index: 50; text-shadow: 4px 4px 15px #000; }
-        
-        .controls { position: fixed; bottom: 30px; display: none; gap: 20px; }
-        .control-btn { width: 80px; height: 80px; background: rgba(255,255,255,0.1); border: 2px solid #48abe0; border-radius: 50%; font-size: 35px; display: flex; align-items: center; justify-content: center; color: white; user-select: none; }
-        
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        .loader { margin-top: 20px; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #48abe0; border-radius: 50%; animation: spin 1s linear infinite; }
+        .menu-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        input { padding: 15px; font-size: 18px; border-radius: 10px; margin-bottom: 20px; width: 240px; text-align: center; }
+        canvas { background: #0f3460; border: 4px solid #48abe0; border-radius: 12px; display: none; }
+        #score-board { font-size: 24px; margin-bottom: 10px; display: none; background: #16213e; padding: 10px 30px; border-radius: 40px; border: 1px solid #48abe0; }
+        #countdown { position: absolute; font-size: 100px; font-weight: 900; color: #e94560; display: none; z-index: 50; }
+        .controls { position: fixed; bottom: 20px; display: none; gap: 15px; }
+        .c-btn { width: 70px; height: 70px; background: rgba(255,255,255,0.1); border: 2px solid #fff; border-radius: 50%; font-size: 30px; display: flex; align-items: center; justify-content: center; color: white; }
     </style>
 </head>
 <body>
@@ -37,37 +29,34 @@
 <div id="menu-container">
     <div id="role-screen" class="screen active">
         <h1>FUTBALI ONLINE</h1>
-        <button class="menu-btn" id="btn-p1" onclick="selectRole('p1')">მოთამაშე 1 (ლურჯი)</button>
-        <button class="menu-btn" id="btn-p2" onclick="selectRole('p2')">მოთამაშე 2 (წითელი)</button>
+        <button class="menu-btn" id="btn-p1" onclick="selectRole('p1')">P1 (ლურჯი)</button>
+        <button class="menu-btn" id="btn-p2" onclick="selectRole('p2')">P2 (წითელი)</button>
     </div>
-
     <div id="name-screen" class="screen">
-        <h1>შენი სახელი</h1>
-        <input type="text" id="username" placeholder="შეიყვანე სახელი..." maxlength="10">
-        <button class="menu-btn" style="background: #48abe0;" onclick="joinGame()">დადასტურება</button>
+        <h1>შეიყვანე სახელი</h1>
+        <input type="text" id="username" placeholder="სახელი..." maxlength="10">
+        <button class="menu-btn" style="background: #27ae60;" onclick="joinGame()">დადასტურება</button>
     </div>
-
     <div id="wait-screen" class="screen">
         <h1>ველოდებით მეტოქეს...</h1>
-        <div class="loader"></div>
+        <p id="debug-info" style="font-size: 12px; opacity: 0.5;">სტატუსი: დაკავშირება...</p>
     </div>
 </div>
 
 <div id="countdown"></div>
 <div id="score-board">
-    <span id="n1" style="color: #48abe0;">P1</span>: <span id="s1">0</span> | 
-    <span id="s2">0</span> : <span id="n2" style="color: #ff4d4d;">P2</span>
+    <span id="n1">P1</span>: <span id="s1">0</span> | <span id="s2">0</span> : <span id="n2">P2</span>
 </div>
 <canvas id="game-canvas"></canvas>
 
 <div class="controls" id="controls">
-    <button class="control-btn" id="l-btn">⬅️</button>
-    <button class="control-btn" id="u-btn">⬆️</button>
-    <button class="control-btn" id="r-btn">➡️</button>
+    <button class="c-btn" id="l-btn">⬅️</button>
+    <button class="c-btn" id="u-btn">⬆️</button>
+    <button class="c-btn" id="r-btn">➡️</button>
 </div>
 
 <script>
-    // Firebase კონფიგურაცია (შენი ახალი ბაზა)
+    // შენი მონაცემები
     const firebaseConfig = {
         apiKey: "AIzaSyB_P95yT05HIW83CpwZx4WMWWP_vPB3S4s",
         authDomain: "futbali.firebaseapp.com",
@@ -80,7 +69,7 @@
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
-    const matchRef = db.ref('match_sync_v6');
+    const matchRef = db.ref('match_final_test');
 
     const canvas = document.getElementById('game-canvas');
     const ctx = canvas.getContext('2d');
@@ -91,15 +80,14 @@
     let p2 = { x: 650, y: 340, dy: 0, s: 0, name: "P2" };
     let ball = { x: 400, y: 200, dx: 0, dy: 0, owner: "none" };
 
-    // მოთამაშეების არსებობის კონტროლი
+    // მოთამაშეების კონტროლი
     matchRef.child('presence').on('value', (snap) => {
         const d = snap.val() || {};
         document.getElementById('btn-p1').disabled = !!d.p1;
         document.getElementById('btn-p2').disabled = !!d.p2;
-
         if (d.p1 && d.p2 && role && !ready) {
             ready = true;
-            startGameLogic();
+            startActualGame();
         }
     });
 
@@ -111,36 +99,38 @@
 
     async function joinGame() {
         myName = document.getElementById('username').value.trim() || role.toUpperCase();
+        document.getElementById('debug-info').innerText = "ბაზაში მონაცემების გაგზავნა...";
         
-        // თუ პირველი მოთამაშეა, ასუფთავებს ძველ თამაშს
-        if(role === 'p1') await matchRef.child('state').remove();
+        try {
+            // თუ P1-ია, ასუფთავებს ბაზას
+            if(role === 'p1') await matchRef.child('state').remove();
 
-        const myPresence = matchRef.child('presence').child(role);
-        myPresence.set(true);
-        myPresence.onDisconnect().remove();
+            const myStatus = matchRef.child('presence').child(role);
+            await myStatus.set(true);
+            myStatus.onDisconnect().remove();
 
-        await matchRef.child('state').child(role).update({
-            name: myName, x: role==='p1'?100:650, y: 340, s: 0
-        });
+            await matchRef.child('state').child(role).set({
+                name: myName, x: (role === 'p1' ? 100 : 650), y: 340, s: 0
+            });
 
-        document.getElementById('name-screen').classList.remove('active');
-        document.getElementById('wait-screen').classList.add('active');
-        
-        requestAnimationFrame(gameLoop);
+            document.getElementById('name-screen').classList.remove('active');
+            document.getElementById('wait-screen').classList.add('active');
+            requestAnimationFrame(gameLoop);
 
-        // მონაცემების გაგზავნა ბაზაში (ყოველ 35ms-ში)
-        setInterval(() => {
-            if (gameStarted && role) {
-                let me = (role === 'p1' ? p1 : p2);
-                matchRef.child('state').child(role).update({ x: me.x, y: me.y });
-                if (ball.owner === role) {
-                    matchRef.child('state').child('ball').set(ball);
+            setInterval(() => {
+                if (gameStarted && role) {
+                    let me = (role === 'p1' ? p1 : p2);
+                    matchRef.child('state').child(role).update({ x: me.x, y: me.y });
+                    if (ball.owner === role) matchRef.child('state').child('ball').set(ball);
                 }
-            }
-        }, 35);
+            }, 40);
+
+        } catch (e) {
+            alert("შეცდომა ბაზასთან: " + e.message + "\nშეამოწმე Rules Firebase-ში!");
+        }
     }
 
-    function startGameLogic() {
+    function startActualGame() {
         document.getElementById('menu-container').style.display = 'none';
         canvas.style.display = 'block';
         document.getElementById('score-board').style.display = 'block';
@@ -161,17 +151,13 @@
         }, 1000);
     }
 
-    // ბაზიდან მონაცემების მიღება
     matchRef.child('state').on('value', (snap) => {
         const d = snap.val() || {};
         if (d.p1) { p1.s = d.p1.s || 0; p1.name = d.p1.name; if(role==='p2'){ p1.x=d.p1.x; p1.y=d.p1.y; } }
         if (d.p2) { p2.s = d.p2.s || 0; p2.name = d.p2.name; if(role==='p1'){ p2.x=d.p2.x; p2.y=d.p2.y; } }
         if (d.ball && d.ball.owner !== role) ball = d.ball;
-
-        document.getElementById('s1').innerText = p1.s;
-        document.getElementById('s2').innerText = p2.s;
-        document.getElementById('n1').innerText = p1.name;
-        document.getElementById('n2').innerText = p2.name;
+        document.getElementById('s1').innerText = p1.s; document.getElementById('s2').innerText = p2.s;
+        document.getElementById('n1').innerText = p1.name; document.getElementById('n2').innerText = p2.name;
     });
 
     function resetBall() {
@@ -179,59 +165,44 @@
         matchRef.child('state').child('ball').set(ball);
     }
 
-    // კონტროლი
     const keys = {};
     window.onkeydown = (e) => keys[e.code] = true;
     window.onkeyup = (e) => keys[e.code] = false;
 
-    const touch = { l: false, r: false };
-    document.getElementById('l-btn').ontouchstart = (e) => { e.preventDefault(); touch.l = true; };
-    document.getElementById('l-btn').ontouchend = () => touch.l = false;
-    document.getElementById('r-btn').ontouchstart = (e) => { e.preventDefault(); touch.r = true; };
-    document.getElementById('r-btn').ontouchend = () => touch.r = false;
-    document.getElementById('u-btn').ontouchstart = (e) => { 
-        e.preventDefault(); 
-        let me = (role==='p1'?p1:p2); if(me.y >= 340) me.dy = -14; 
-    };
+    const t = { l: false, r: false };
+    document.getElementById('l-btn').ontouchstart = (e) => { e.preventDefault(); t.l = true; };
+    document.getElementById('l-btn').ontouchend = () => t.l = false;
+    document.getElementById('r-btn').ontouchstart = (e) => { e.preventDefault(); t.r = true; };
+    document.getElementById('r-btn').ontouchend = () => t.r = false;
+    document.getElementById('u-btn').ontouchstart = (e) => { e.preventDefault(); let me=(role==='p1'?p1:p2); if(me.y>=340) me.dy=-14; };
 
     function gameLoop() {
         ctx.clearRect(0, 0, 800, 400);
         let me = (role === 'p1' ? p1 : p2);
-
         if (gameStarted) {
-            if (keys['ArrowLeft'] || touch.l) me.x -= 8;
-            if (keys['ArrowRight'] || touch.r) me.x += 8;
+            if (keys['ArrowLeft'] || t.l) me.x -= 8;
+            if (keys['ArrowRight'] || t.r) me.x += 8;
             if ((keys['ArrowUp'] || keys['Space']) && me.y >= 340) me.dy = -14;
-
             me.dy += 0.8; me.y += me.dy;
             if(me.y > 340) { me.y = 340; me.dy = 0; }
             me.x = Math.max(0, Math.min(750, me.x));
-
             if (ball.owner === role) {
-                ball.x += ball.dx; ball.y += ball.dy;
-                ball.dy += 0.25;
+                ball.x += ball.dx; ball.y += ball.dy; ball.dy += 0.25;
                 if(ball.y > 385) { ball.y = 385; ball.dy *= -0.6; }
-                if(ball.y < 0) { ball.y = 0; ball.dy *= -0.6; }
                 if(ball.x < 0 || ball.x > 800) ball.dx *= -0.8;
-
                 if(role === 'p1') {
                     if(ball.x < 10 && ball.y > 200) { matchRef.child('state/p2/s').set(p2.s+1); resetBall(); }
                     else if(ball.x > 790 && ball.y > 200) { matchRef.child('state/p1/s').set(p1.s+1); resetBall(); }
                 }
             }
-
             if(ball.x > me.x - 15 && ball.x < me.x + 65 && ball.y > me.y - 15 && ball.y < me.y + 75) {
-                ball.dy = -11;
-                ball.dx = (ball.x - (me.x + 25)) * 0.6;
-                ball.owner = role;
+                ball.dy = -11; ball.dx = (ball.x - (me.x + 25)) * 0.6; ball.owner = role;
             }
         }
-
         ctx.fillStyle = "#48abe0"; ctx.fillRect(p1.x, p1.y, 50, 60);
         ctx.fillStyle = "#ff4d4d"; ctx.fillRect(p2.x, p2.y, 50, 60);
         ctx.fillStyle = "white"; ctx.beginPath(); ctx.arc(ball.x, ball.y, 12, 0, Math.PI*2); ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.4)"; ctx.strokeRect(0, 200, 15, 200); ctx.strokeRect(785, 200, 15, 200);
-
+        ctx.strokeStyle = "white"; ctx.strokeRect(0, 200, 15, 200); ctx.strokeRect(785, 200, 15, 200);
         requestAnimationFrame(gameLoop);
     }
 </script>
